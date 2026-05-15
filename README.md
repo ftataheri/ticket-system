@@ -1,59 +1,151 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# سیستم مدیریت تیکت
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+# معرفی پروژه
 
-## About Laravel
+این پروژه یک سیستم مدیریت تیکت بر پایه Laravel  و Vue.js است که با هدف شبیه سازی فرآیند واقعی ثبت نام ، بررسی و تایید درخواست ها ، طراحی و پیاده سازی شده است . 
+در این سیستم کاربران پس از احرازهویت می توانند تیکت های خود را همراه با فایل ضمیمه ثبت کنند و تیکت ها پس از ایجاد وارد فرآیند بررسی چند مرحله ای توسط مدیران سیستم می شوند. 
+در این پروژه برای پیاده سازی بخش Backend از Laravel استفاده شده و ارتباطات به صورت RESTful API طراحی شده اند. در سمت Frontend نیز از Vue.js در کنار Blade استفاده شده تا بدون نیاز به Refresh شدن صفحه ، اطلاعات تیکت ها ، وضعیت ها و نوتیفیکیشن ها به صورت داینامیک مدیریت شوند.
+همچنین برای طراحی رابط کاربری مدرن و Responsive از TailwindCSS استفاده شده است. 
+فرآیند بررسی تیکت ها به صورت دو سطحی طراحی شده است ، به این صورت که ابتدا تیکت توسط ادمین سطح اول بررسی و تایید می شود و سپس برای ادمین سطح دوم ارسال خواهد شد. پس از تایید نهایی ، اطلاعات تیکت از طریق Laravel Queue به یک Fake Webservice ارسال می شود تا رفتار سیستم های واقعی و پردازش های Background شبیه سازی شود. علاوه بر این ، برای مدیریت خطاهای احتمالی در ارسال اطلاعات ، مکانیزم Retry و Logging نیز در پروژه پیاده سازی شده است. 
+در بخش رابط کاربری تلاش شده تجربه کاربری بهبود پیدا کند، به همین دلیل ثبت تیکت از طریق Modal انجام می شود. وضعیت هر عملیات از طریق Notification های موفق یا خطا نمایش داده می شود و داشبورد کاربران و مدیران به صورت کارت بندی شده و داینامیک طراحی شده است.
+همچنین اعتبارسنجی فایل های ضمیمه به گونه ای انجام شده است که فقط فایل های PDF و تصاویر قابل آپلود باشند و ارسال فایل ضمیمه برای ثبت تیکت اجباری باشد. 
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+# روند کاری سیستم
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+User creates ticket
+↓
+Pending
+↓
+Admin Level 1 Approval
+↓
+Admin Level 2 Approval
+↓
+Queue Job
+↓
+Fake Webservice
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+# تکنولوژی‌های استفاده‌شده
 
-## Learning Laravel
+- Laravel 12
+- Vue.js 3
+- TailwindCSS
+- Axios
+- Laravel Sanctum
+- MySQL
+- Laravel Queue
+- Blade Template Engine
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+# صفحات پروژه
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## ورود کاربران 
 
-## Laravel Sponsors
+برای احراز هویت کاربران از Laravel Sanctum استفاده شده است . کاربران پس از ورود موفق ، توکن دریافت کرده و تمامی درخواست های بعدی با استفاده از Bearer Token انجام می شود. رابط کاربری صفحه لاگین به صورت ریسپانسیو طراحی شده و تلاش شده ساختار ساده و کاربرپسند داشته باشد.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+![Login Page](public/screenshots/login.png)
+![Login Page](public/screenshots/postman-login.png)
 
-### Premium Partners
+## ثبت نام کاربران 
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+کاربران جدید می توانند از طریق صفحه Register حساب کاربری ایجاد کنند. پس از ثبت نام موفق ، اطلاعات کاربر داخل سیستم ذخیره شده و امکان ورود به پنل تیکتینگ فراهم می شود.
 
-## Contributing
+![Login Page](public/screenshots/register.png)
+![Login Page](public/screenshots/postman-register.png)
+ 
+ 
+## داشبورد کاربران
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+پس از ورود ، کاربران وارد داشبورد اختصاصی خود می شوند. در این بخش امکان مشاهده لیست تیکت ها، وضعیت هر تیکت و همچنین ثبت تیکت جدید فراهم است. 
+ 
+![Login Page](public/screenshots/ticket-list.png)
 
-## Code of Conduct
+## ثبت تیکت جدید
+برای جلوگیری از شلوغ شدن داشبورد و ایجاد تجربه کاربری بهتر ، فرم ثبت تیکت داخل Modal پیاده سازی شده است که کاربران می توانند عنوان ، توضیحات و فایل ضمیمه را بودن ترک صفحه ثبت کنند.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+![Login Page](public/screenshots/create-ticket.png)
+![Login Page](public/screenshots/postman-create-ticket.png)
 
-## Security Vulnerabilities
+# مدیریت وضعیت تیکت ها
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+برای مدیریت وضعیت تیکت‌ها از State Pattern استفاده شده است.
 
-## License
+وضعیت ها شامل:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- Pending
+- Approved
+- Rejected
+
+# پنل مدیران 
+سیستم مدیریت تیکت های به صورت چند مرحله ای طراحی شده است. 
+
+
+## Admin level 1
+ادمین سطح اول فقط تیکت های pending را مشاهده و بررسی می کند. 
+
+![Login Page](public/screenshots/admin%20level%201.png)
+ 
+## Admin level 2
+ادمین سطح دوم فقط تیکت های تایید شده توسط admin level 1 را مشاهده می کند و پس از تایید نهایی ، تیکت به Queue ارسال می شود.
+![Login Page](public/screenshots/admin%20level%202.png)
+ 
+# Fake Webservice  و Queue 
+پس از تایید نهایی تیکت ، یک Queue Job اجرا شده و اطلاعات به Fake Webservice ارسال می شود. در صورت بروز خطا ، مکانیزم Retry فعال شده و تمامی رخداد ها داخل Log ثبت می شوند.
+
+![Login Page](public/screenshots/log.png)
+
+# API Endpoints
+
+## Authentication
+
+POST /api/register
+POST /api/login
+POST /api/logout
+
+## Tickets
+
+GET /api/tickets
+POST /api/tickets
+PATCH /api/tickets/{id}/approve
+PATCH /api/tickets/{id}/reject
+
+# راه‌اندازی پروژه
+
+## Clone Project
+
+git clone https://github.com/ftataheri/ticket-system.git
+
+## Install Backend Dependencies
+
+composer install
+
+## Install Frontend Dependencies
+
+npm install
+
+## Environment Setup
+
+cp .env.example .env
+
+## Generate Application Key
+
+php artisan key:generate
+
+## Run Migrations
+
+php artisan migrate
+
+## Run Vite
+
+npm run dev
+
+## Run Development Server
+
+php artisan serve
+
+# نویسنده
+
+Fatemeh Taheri
+
+GitHub:
+https://github.com/ftataheri
+
+ 
